@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Systems"
+version = "1.0.0"
+id = "artifacts/systems"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21114
+
+[services.development]
+run = "pnpm --filter @workspace/systems run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/systems", "run", "build" ]
+publicDir = "artifacts/systems/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21114"
+BASE_PATH = "/"
