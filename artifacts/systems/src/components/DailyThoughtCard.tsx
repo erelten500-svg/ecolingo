@@ -1,4 +1,4 @@
-/* Daily thought / trivia card for home screen */
+/* Daily thought card — warm, serif, typographic */
 import { DAILY_THOUGHTS } from "../data/courses";
 
 interface DailyThoughtCardProps {
@@ -6,7 +6,6 @@ interface DailyThoughtCardProps {
 }
 
 export function DailyThoughtCard({ className = "" }: DailyThoughtCardProps) {
-  /* Pick a thought based on day of year */
   const dayOfYear = Math.floor(
     (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) /
       (1000 * 60 * 60 * 24)
@@ -14,23 +13,30 @@ export function DailyThoughtCard({ className = "" }: DailyThoughtCardProps) {
   const thought = DAILY_THOUGHTS[dayOfYear % DAILY_THOUGHTS.length];
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-5 shadow-md shadow-indigo-200 ${className}`}>
-      {/* Decorative circle */}
-      <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/5" />
-      <div className="absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-white/5" />
+    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-135deg ${className}`}
+         style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%)" }}>
+      {/* Decorative quote mark */}
+      <div className="absolute top-3 right-4 text-indigo-300/15 font-serif leading-none select-none pointer-events-none"
+           style={{ fontSize: 96, fontFamily: "Georgia, serif", lineHeight: 1 }}>
+        "
+      </div>
 
-      <div className="relative z-10">
-        <div className="flex items-center gap-2 mb-3">
-          <div className="w-1.5 h-1.5 rounded-full bg-amber-300" />
-          <span className="text-xs font-semibold text-white/70 uppercase tracking-widest">
-            Daily thought
+      <div className="relative z-10 p-5">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-4 h-4 rounded bg-amber-400/20 border border-amber-400/30 flex items-center justify-center">
+            <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          </div>
+          <span className="text-[11px] font-semibold text-indigo-300/70 uppercase tracking-[0.12em]">
+            Today's idea
           </span>
         </div>
-        <blockquote className="text-white font-serif text-base leading-snug">
+
+        <blockquote className="font-serif text-white text-[17px] leading-[1.55] italic">
           "{thought.text}"
         </blockquote>
-        <p className="text-white/50 text-xs mt-3 font-medium">
-          — {thought.author}
+
+        <p className="text-indigo-300/50 text-xs mt-4 font-medium tracking-wide">
+          Energy Systems
         </p>
       </div>
     </div>
