@@ -1,4 +1,4 @@
-/* Lesson screen — immersive, card-based, mobile-first */
+/* Lesson — calm thinking space, editorial reading experience */
 import { useState, useRef } from "react";
 import { useNavigate } from "./navigation";
 import { UserProgress, setLessonInProgress, markLessonComplete } from "../data/progress";
@@ -11,24 +11,23 @@ interface LessonProps {
   onProgress: (p: UserProgress) => void;
 }
 
-/* Card-specific background themes — prevents every card looking identical */
+/* Alternating card backgrounds — warm, natural, not loud */
 const CARD_THEMES = [
-  { bg: "bg-background", border: false },
-  { bg: "bg-card", border: true },
-  { bg: "bg-gradient-to-br from-indigo-50 to-slate-50", border: false },
-  { bg: "bg-card", border: true },
-  { bg: "bg-gradient-to-br from-amber-50 to-orange-50", border: false },
-  { bg: "bg-card", border: true },
-  { bg: "bg-gradient-to-br from-violet-50 to-indigo-50", border: false },
-  { bg: "bg-card", border: true },
+  { bg: "bg-background" },
+  { bg: "bg-card" },
+  { bg: "bg-[hsl(90_8%_96%)]" },
+  { bg: "bg-card" },
+  { bg: "bg-[hsl(160_12%_96%)]" },
+  { bg: "bg-card" },
+  { bg: "bg-[hsl(44_18%_96%)]" },
+  { bg: "bg-card" },
 ];
 
 export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
   const navigate = useNavigate();
   const lesson = ENERGY_SYSTEMS_COURSE.lessons.find((l) => l.id === lessonId);
 
-  const startIndex =
-    progress.inProgressLesson === lessonId ? progress.inProgressCard : 0;
+  const startIndex = progress.inProgressLesson === lessonId ? progress.inProgressCard : 0;
   const [currentIndex, setCurrentIndex] = useState(startIndex);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
@@ -40,10 +39,10 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
         <div className="text-center">
-          <p className="text-4xl mb-4">😕</p>
-          <p className="text-foreground font-semibold">Lesson not found</p>
-          <button onClick={() => navigate("home")} className="mt-4 text-primary text-sm font-medium underline-offset-2 underline">
-            Go home
+          <p className="text-4xl mb-4">◌</p>
+          <p className="text-foreground font-semibold text-sm">Lesson not found</p>
+          <button onClick={() => navigate("home")} className="mt-4 text-primary text-sm font-medium underline underline-offset-2">
+            Home
           </button>
         </div>
       </div>
@@ -53,18 +52,17 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
   if (lesson.cards.length === 0) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center px-8 text-center gap-6">
-        <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center">
-          <span className="text-3xl">🚧</span>
-        </div>
+        <div className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center text-2xl">◯</div>
         <div>
-          <h2 className="text-xl font-serif text-foreground">{lesson.title}</h2>
-          <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-            This lesson is being crafted.<br />Check back soon.
+          <h2 className="font-serif text-xl text-foreground">{lesson.title}</h2>
+          <p className="text-muted-foreground mt-2 text-[14px] leading-relaxed">
+            This lesson is being crafted. Check back soon.
           </p>
         </div>
         <button
           onClick={() => navigate("course", "energy-systems")}
-          className="px-7 py-3.5 rounded-2xl bg-primary text-primary-foreground font-semibold text-sm shadow-md shadow-primary/25"
+          className="px-6 py-3 rounded-xl text-[13px] font-semibold text-white"
+          style={{ background: "hsl(155 38% 28%)" }}
         >
           Back to course
         </button>
@@ -73,9 +71,9 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
   }
 
   const currentCard = lesson.cards[currentIndex];
-  const isLastCard = currentIndex === lesson.cards.length - 1;
-  const isInteractionCard = currentCard?.type === "interaction";
-  const needsSelection = isInteractionCard && selectedOption === null;
+  const isLastCard  = currentIndex === lesson.cards.length - 1;
+  const isInteraction = currentCard?.type === "interaction";
+  const needsSelection = isInteraction && selectedOption === null;
   const isCompletionCard = currentCard?.type === "completion";
   const total = lesson.cards.length;
   const theme = CARD_THEMES[currentIndex % CARD_THEMES.length];
@@ -109,7 +107,6 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
   function handleTouchStart(e: React.TouchEvent) {
     touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   }
-
   function handleTouchEnd(e: React.TouchEvent) {
     if (!touchStart.current) return;
     const dx = touchStart.current.x - e.changedTouches[0].clientX;
@@ -121,8 +118,6 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
     touchStart.current = null;
   }
 
-  const progressPct = currentIndex / (total - 1);
-
   return (
     <div
       className={`min-h-screen flex flex-col transition-colors duration-500 ${theme.bg}`}
@@ -133,42 +128,43 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
       <div className="flex-shrink-0 px-4 pt-12 pb-3 flex items-center gap-3">
         <button
           onClick={goPrev}
-          className="w-9 h-9 rounded-full border border-border bg-card/80 flex items-center justify-center flex-shrink-0 tap-highlight active:scale-90 transition-transform shadow-sm"
+          className="w-9 h-9 rounded-full border border-border bg-card/80 flex items-center justify-center flex-shrink-0 tap-highlight active:scale-90 transition-transform"
         >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 12H5M12 5l-7 7 7 7" />
           </svg>
         </button>
 
-        {/* Progress segments */}
+        {/* Progress — thin dashes */}
         <div className="flex-1 flex gap-1">
           {lesson.cards.map((_, i) => (
             <div
               key={i}
-              className={`flex-1 h-1 rounded-full transition-all duration-400 ${
-                i < currentIndex
-                  ? "bg-primary"
+              className="flex-1 h-[3px] rounded-full transition-all duration-300"
+              style={{
+                background: i < currentIndex
+                  ? "hsl(155 38% 34%)"
                   : i === currentIndex
-                  ? "bg-primary/50"
-                  : "bg-border"
-              }`}
+                  ? "hsl(155 38% 60%)"
+                  : "hsl(80 10% 88%)",
+              }}
             />
           ))}
         </div>
 
-        <span className="text-xs text-muted-foreground font-semibold tabular-nums w-8 text-right">
+        <span className="text-[11px] text-muted-foreground/60 font-medium tabular-nums w-8 text-right">
           {currentIndex + 1}/{total}
         </span>
       </div>
 
       {/* Course label */}
       <div className="flex-shrink-0 px-4 pb-1">
-        <p className="text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-widest">
+        <p className="text-[10px] font-semibold text-muted-foreground/50 uppercase tracking-[0.14em]">
           Energy Systems · {lesson.duration} min
         </p>
       </div>
 
-      {/* ── Card content — fills all remaining space ── */}
+      {/* ── Card content ── */}
       <div className="flex-1 flex flex-col px-5 py-4 min-h-0">
         <div key={animKey} className="flex-1 flex flex-col justify-center">
           <LessonCardView
@@ -187,16 +183,20 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
         <button
           onClick={goNext}
           disabled={needsSelection}
-          className={`w-full py-[17px] rounded-2xl font-semibold text-[15px] tracking-tight transition-all duration-200 tap-highlight
+          className={`w-full py-[16px] rounded-xl font-semibold text-[14px] tracking-wide transition-all duration-200 tap-highlight
             ${!needsSelection
-              ? "bg-gradient-to-r from-primary to-violet-600 text-white shadow-lg shadow-primary/20 active:scale-[0.97] active:shadow-sm"
-              : "bg-muted text-muted-foreground/60 cursor-not-allowed"
+              ? "text-white active:scale-[0.97] active:shadow-sm"
+              : "bg-muted text-muted-foreground/50 cursor-not-allowed"
             }`}
+          style={!needsSelection ? {
+            background: "linear-gradient(135deg, hsl(155 38% 26%) 0%, hsl(155 38% 32%) 100%)",
+            boxShadow: "0 4px 16px rgba(20,80,40,0.22)",
+          } : {}}
         >
           {isLastCard || isCompletionCard
-            ? "Complete lesson"
+            ? "Complete"
             : needsSelection
-            ? "Pick an answer to continue"
+            ? "Choose to continue"
             : "Continue"}
         </button>
       </div>

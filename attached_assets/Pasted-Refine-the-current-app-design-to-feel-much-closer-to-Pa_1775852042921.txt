@@ -1,0 +1,58 @@
+Refine the current app design to feel much closer to Paladin, and make the overall visual language strongly connected to sustainability.
+
+The current version feels too bright, too orange, and too similar to a generic gamified learning app. I want it to feel calmer, smarter, more premium, and more editorial.
+
+Design direction:
+- Replace the orange palette with a sustainability inspired green palette
+- Use tones like forest green, moss, sage, eucalyptus, olive, soft cream, and warm off white
+- Avoid neon greens and avoid anything too playful
+- The app should feel intellectual, elegant, and calm
+- Think premium visual learning, not Duolingo
+
+Specific changes:
+1. Replace the orange course header with a softer green based design
+   - either a subtle green gradient
+   - or a clean light background with refined green accents
+2. Redesign the lesson cards so they feel more editorial and premium
+   - softer backgrounds
+   - subtle borders
+   - minimal shadows
+   - more whitespace
+3. Reduce the visual weight of gamification
+   - XP should be less prominent or replaced with softer learning progress language
+   - progress should feel like understanding, not points
+4. Use more refined progress indicators
+   - less cartoonish circles
+   - more elegant nodes and connectors
+5. Update typography hierarchy
+   - stronger premium headline styling
+   - softer secondary text
+   - cleaner spacing
+6. Make the overall page feel like a “thinking space”
+   - calm
+   - intelligent
+   - visually mature
+7. Improve the sustainability vibe
+   - the product should visually feel connected to nature, systems, and climate
+   - not through obvious leaf icons everywhere, but through palette, softness, and atmosphere
+
+UI references:
+- Paladin
+- Imprint
+- premium editorial mobile apps
+- calm visual storytelling apps
+
+Keep:
+- mobile first layout
+- course progress structure
+- lesson path logic
+
+Improve:
+- colors
+- card design
+- progress components
+- spacing
+- typography
+- emotional feel
+
+The result should look like a real premium startup product for climate learning, with a green sustainability aesthetic and a calm, intelligent interface.

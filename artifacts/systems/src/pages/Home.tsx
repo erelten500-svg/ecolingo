@@ -1,4 +1,4 @@
-/* Home screen — premium hub, mobile-first */
+/* Home — calm, editorial, sustainability-forward */
 import { useNavigate } from "./navigation";
 import { UserProgress } from "../data/progress";
 import { ENERGY_SYSTEMS_COURSE, COMING_SOON_COURSES } from "../data/courses";
@@ -9,23 +9,22 @@ interface HomeProps {
   progress: UserProgress;
 }
 
-const LEVEL_EMOJIS: Record<string, string> = {
-  Beginner: "🌱",
-  Understanding: "💡",
-  "System Thinker": "🔭",
-  Advanced: "⚡",
+const LEVEL_GLYPHS: Record<string, string> = {
+  Beginner:         "◎",
+  Understanding:    "◉",
+  "System Thinker": "⊕",
+  Advanced:         "✦",
 };
 
 export function Home({ progress }: HomeProps) {
   const navigate = useNavigate();
-  const { level, progress: levelFraction, next } = getLevelProgress(progress.completedLessons);
+  const { level, progress: levelFraction } = getLevelProgress(progress.completedLessons);
 
   const coreLessons = ENERGY_SYSTEMS_COURSE.lessons.filter((l) => l.type === "core");
   const completedCount = coreLessons.filter((l) =>
     progress.completedLessons.includes(l.id)
   ).length;
 
-  // Find the best candidate for "continue" — in-progress first, else first unlocked
   const continueLesson = ENERGY_SYSTEMS_COURSE.lessons.find((l) => {
     const status = getLessonStatus(l.id, progress);
     return status === "in-progress";
@@ -35,101 +34,107 @@ export function Home({ progress }: HomeProps) {
   });
 
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   return (
-    <div className="min-h-screen bg-background pb-24 overflow-x-hidden">
+    <div className="min-h-screen bg-background pb-28 overflow-x-hidden">
 
-      {/* ── Top hero header ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-5 pt-14 pb-8">
-        {/* Ambient glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-40 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-48 h-32 bg-violet-500/10 rounded-full blur-2xl pointer-events-none" />
+      {/* ── Header — deep forest, editorial ── */}
+      <div
+        className="relative overflow-hidden px-5 pt-14 pb-10"
+        style={{ background: "linear-gradient(160deg, hsl(160 30% 9%) 0%, hsl(155 35% 13%) 60%, hsl(140 28% 16%) 100%)" }}
+      >
+        {/* Subtle texture orbs */}
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-[0.06]"
+             style={{ background: "radial-gradient(circle, #6ee7b7 0%, transparent 70%)", transform: "translate(30%, -30%)" }} />
+        <div className="absolute bottom-0 left-0 w-48 h-40 rounded-full opacity-[0.04]"
+             style={{ background: "radial-gradient(circle, #86efac 0%, transparent 70%)", transform: "translate(-20%, 30%)" }} />
 
         <div className="relative z-10 flex items-start justify-between">
           <div className="anim-fade-up">
-            <p className="text-indigo-300/70 text-sm font-medium tracking-wide">
-              {greeting}
-            </p>
-            <h1 className="text-white text-3xl font-bold tracking-tight mt-0.5">
+            <p className="text-green-300/50 text-[13px] font-medium tracking-wide">{greeting}</p>
+            <h1 className="text-white text-[28px] font-bold tracking-tight mt-0.5 leading-tight">
               Systems
             </h1>
-            {progress.totalXP > 0 && (
-              <p className="text-indigo-300/60 text-xs mt-1 font-medium">
-                {progress.totalXP} XP · {completedCount} lesson{completedCount !== 1 ? "s" : ""} done
-              </p>
-            )}
           </div>
 
-          {/* Streak */}
-          <div className="anim-fade-up delay-100 flex flex-col items-center bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2.5 backdrop-blur-sm">
-            <span className="text-xl leading-none">🔥</span>
-            <span className="text-white font-bold text-lg leading-none mt-1">{progress.streak}</span>
-            <span className="text-white/40 text-[10px] font-medium uppercase tracking-wider mt-0.5">streak</span>
+          {/* Streak — quiet, elegant */}
+          <div className="anim-fade-up delay-100 flex flex-col items-center bg-white/8 border border-white/10 rounded-xl px-3 py-2 backdrop-blur-sm">
+            <span className="text-base leading-none">🌱</span>
+            <span className="text-white font-bold text-base leading-none mt-1">{progress.streak}</span>
+            <span className="text-white/35 text-[10px] font-medium uppercase tracking-wider mt-0.5">days</span>
           </div>
         </div>
 
-        {/* Level chip */}
-        <div className="relative z-10 mt-5 anim-fade-up delay-200">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-3 py-1.5 backdrop-blur-sm">
-            <span className="text-sm">{LEVEL_EMOJIS[level]}</span>
-            <span className="text-white/90 text-xs font-semibold">{level}</span>
-            <div className="w-16 h-1 bg-white/20 rounded-full overflow-hidden">
+        {/* Level — more editorial */}
+        <div className="relative z-10 mt-6 anim-fade-up delay-200">
+          <div className="flex items-center gap-2.5">
+            <span className="text-green-300/70 text-[13px] tabular-nums font-semibold">{LEVEL_GLYPHS[level]}</span>
+            <span className="text-white/60 text-[12px] font-medium">{level}</span>
+            <div className="flex-1 max-w-28 h-px bg-white/15 rounded-full overflow-hidden">
               <div
-                className="h-full bg-indigo-300 rounded-full transition-all duration-700"
+                className="h-full bg-green-300/50 rounded-full transition-all duration-700"
                 style={{ width: `${levelFraction * 100}%` }}
               />
             </div>
-            {next && <span className="text-white/40 text-[10px] font-medium">→ {next.split(" ")[0]}</span>}
+            {completedCount > 0 && (
+              <span className="text-white/30 text-[11px]">{completedCount} / {coreLessons.length} complete</span>
+            )}
           </div>
         </div>
       </div>
 
       {/* ── Body ── */}
-      <div className="px-4 pt-5 space-y-5">
+      <div className="px-4 pt-5 space-y-4">
 
-        {/* Continue learning */}
+        {/* Continue / next up */}
         {continueLesson && (
           <div className="anim-fade-up delay-100">
             <button
               onClick={() => navigate("lesson", continueLesson.id)}
-              className="w-full text-left bg-card border border-card-border rounded-2xl shadow-md card-press tap-highlight overflow-hidden"
+              className="w-full text-left bg-card border border-card-border rounded-2xl card-press tap-highlight overflow-hidden"
+              style={{ boxShadow: "0 2px 12px rgba(20,60,30,0.07)" }}
             >
-              {/* Colored top accent */}
-              <div className="h-1 w-full bg-gradient-to-r from-primary via-violet-500 to-indigo-600" />
-              <div className="p-4 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center flex-shrink-0 shadow-sm text-xl">
+              <div className="flex items-center gap-4 p-4">
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-lg"
+                  style={{ background: "linear-gradient(135deg, hsl(155 38% 28%) 0%, hsl(155 35% 36%) 100%)" }}
+                >
                   ⚡
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs text-muted-foreground font-medium mb-0.5">
-                    {getLessonStatus(continueLesson.id, progress) === "in-progress" ? "Resume" : "Next up"}
+                  <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-[0.08em] mb-0.5">
+                    {getLessonStatus(continueLesson.id, progress) === "in-progress" ? "Resume" : "Next lesson"}
                   </p>
-                  <h3 className="font-semibold text-foreground text-sm leading-snug">
+                  <h3 className="font-semibold text-foreground text-[14px] leading-snug">
                     {continueLesson.title}
                   </h3>
-                  <div className="flex items-center gap-2 mt-1.5">
-                    <div className="flex-1 h-1 bg-muted rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-primary to-violet-500 rounded-full"
-                        style={{
-                          width: `${
-                            progress.inProgressLesson === continueLesson.id && continueLesson.cards.length > 0
-                              ? Math.round((progress.inProgressCard / (continueLesson.cards.length - 1)) * 100)
-                              : 0
-                          }%`,
-                        }}
-                      />
-                    </div>
-                    <span className="text-xs text-muted-foreground">{continueLesson.duration} min</span>
-                  </div>
+                  <p className="text-[12px] text-muted-foreground mt-0.5">{continueLesson.duration} min</p>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm shadow-primary/30 flex-shrink-0">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="white" stroke="none">
+                <div
+                  className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{ background: "hsl(155 38% 28%)" }}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
                 </div>
               </div>
+              {/* Thin progress line at bottom */}
+              {getLessonStatus(continueLesson.id, progress) === "in-progress" && (
+                <div className="h-[2px] w-full bg-muted">
+                  <div
+                    className="h-full transition-all duration-500"
+                    style={{
+                      background: "hsl(155 38% 36%)",
+                      width: `${Math.round(
+                        ((progress.inProgressLesson === continueLesson.id ? progress.inProgressCard : 0) /
+                          Math.max(1, continueLesson.cards.length - 1)) * 100
+                      )}%`,
+                    }}
+                  />
+                </div>
+              )}
             </button>
           </div>
         )}
@@ -139,57 +144,60 @@ export function Home({ progress }: HomeProps) {
           <DailyThoughtCard />
         </div>
 
-        {/* Explore header */}
+        {/* Explore */}
         <div className="anim-fade-up delay-300 pt-1">
-          <div className="flex items-baseline justify-between mb-3">
-            <h2 className="font-bold text-foreground text-base">Explore courses</h2>
-            <span className="text-xs text-muted-foreground">{COMING_SOON_COURSES.length + 1} topics</span>
+          <div className="flex items-baseline justify-between mb-3.5">
+            <h2 className="font-semibold text-foreground text-[15px] tracking-tight">Courses</h2>
+            <span className="text-[12px] text-muted-foreground">{COMING_SOON_COURSES.length + 1} available</span>
           </div>
 
-          {/* Energy Systems — hero card */}
+          {/* Energy Systems — primary card, green + restrained */}
           <button
             onClick={() => navigate("course", ENERGY_SYSTEMS_COURSE.id)}
-            className="w-full text-left card-press tap-highlight mb-3"
+            className="w-full text-left card-press tap-highlight mb-3 block"
           >
-            <div className="rounded-2xl overflow-hidden relative shadow-md">
-              {/* Gradient bg */}
-              <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-5">
-                {/* Orb decoration */}
-                <div className="absolute -top-4 -right-4 w-28 h-28 bg-white/10 rounded-full" />
-                <div className="absolute bottom-0 right-8 w-16 h-16 bg-white/5 rounded-full" />
-
-                <div className="relative z-10 flex items-start justify-between">
-                  <div>
-                    <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-xl mb-3">
+            <div
+              className="rounded-2xl overflow-hidden relative border border-green-200/60"
+              style={{ background: "linear-gradient(145deg, hsl(155 35% 94%) 0%, hsl(100 20% 92%) 100%)" }}
+            >
+              <div className="p-5">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div
+                      className="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-3 border border-green-200"
+                      style={{ background: "hsl(155 38% 28%)", color: "white" }}
+                    >
                       ⚡
                     </div>
-                    <h3 className="font-bold text-white text-lg leading-tight">
+                    <h3 className="font-bold text-[17px] leading-snug text-foreground">
                       {ENERGY_SYSTEMS_COURSE.title}
                     </h3>
-                    <p className="text-white/75 text-sm mt-0.5">
+                    <p className="text-[13px] text-muted-foreground mt-0.5 leading-snug">
                       {ENERGY_SYSTEMS_COURSE.subtitle}
                     </p>
                   </div>
-
-                  <div className="flex flex-col items-end gap-1 mt-1">
-                    <span className="bg-white/20 text-white text-xs font-semibold px-2 py-0.5 rounded-full">
-                      Available
+                  <div className="ml-4 flex flex-col items-end gap-1">
+                    <span
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-full border text-white"
+                      style={{ background: "hsl(155 38% 28%)", borderColor: "hsl(155 38% 24%)" }}
+                    >
+                      Open
                     </span>
-                    <span className="text-white/60 text-xs">{coreLessons.length} lessons</span>
+                    <span className="text-[11px] text-muted-foreground">{coreLessons.length} lessons</span>
                   </div>
                 </div>
 
-                {/* Progress bar */}
+                {/* Progress */}
                 {completedCount > 0 && (
-                  <div className="relative z-10 mt-4">
-                    <div className="flex justify-between text-white/60 text-xs mb-1">
-                      <span>{completedCount}/{coreLessons.length} complete</span>
+                  <div className="mt-4 pt-4 border-t border-green-200/50">
+                    <div className="flex justify-between text-[11px] text-muted-foreground mb-1.5">
+                      <span>{completedCount} of {coreLessons.length} lessons</span>
                       <span>{Math.round((completedCount / coreLessons.length) * 100)}%</span>
                     </div>
-                    <div className="h-1.5 bg-white/20 rounded-full overflow-hidden">
+                    <div className="h-[3px] bg-green-200/60 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-white rounded-full transition-all duration-700"
-                        style={{ width: `${(completedCount / coreLessons.length) * 100}%` }}
+                        className="h-full rounded-full transition-all duration-700"
+                        style={{ width: `${(completedCount / coreLessons.length) * 100}%`, background: "hsl(155 38% 34%)" }}
                       />
                     </div>
                   </div>
@@ -198,28 +206,21 @@ export function Home({ progress }: HomeProps) {
             </div>
           </button>
 
-          {/* Coming soon courses — horizontal row */}
-          <div className="flex gap-3 overflow-x-auto pb-1 -mx-4 px-4" style={{ scrollbarWidth: "none" }}>
-            {COMING_SOON_COURSES.map((course, i) => (
-              <div
-                key={course.id}
-                className="flex-shrink-0 w-44 rounded-2xl border border-border bg-card p-4 opacity-60"
-              >
-                <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${course.color} flex items-center justify-center text-lg mb-3 opacity-60`}>
+          {/* Coming soon — minimal row */}
+          <div className="overflow-x-auto -mx-4 px-4 flex gap-3 pb-2" style={{ scrollbarWidth: "none" }}>
+            {COMING_SOON_COURSES.map((course) => (
+              <div key={course.id} className="flex-shrink-0 w-40 rounded-2xl border border-border bg-card p-4 opacity-50">
+                <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-base mb-3 text-muted-foreground">
                   {course.emoji}
                 </div>
-                <h4 className="font-semibold text-sm text-foreground leading-tight">{course.title}</h4>
-                <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{course.subtitle}</p>
-                <div className="flex items-center gap-1 mt-3">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-muted-foreground">
-                    <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                  <span className="text-[11px] text-muted-foreground font-medium">Soon</span>
-                </div>
+                <h4 className="font-semibold text-[13px] text-foreground leading-snug">{course.title}</h4>
+                <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{course.subtitle}</p>
+                <p className="text-[10px] text-muted-foreground/60 font-semibold uppercase tracking-widest mt-3">Coming soon</p>
               </div>
             ))}
           </div>
         </div>
+
       </div>
     </div>
   );

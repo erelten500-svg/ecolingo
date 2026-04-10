@@ -1,4 +1,4 @@
-/* Visual diagrams for lesson cards — CSS/SVG only */
+/* Visual diagrams — updated to sustainability palette */
 
 interface VisualCardProps {
   type: "sun-city" | "grid" | "solar-panel" | "time-curve" | "gap-chart";
@@ -6,45 +6,40 @@ interface VisualCardProps {
 
 export function VisualCard({ type }: VisualCardProps) {
 
-  /* ── Solar city ── */
+  /* ── Solar city — dusk, demand vs supply ── */
   if (type === "sun-city") {
     return (
-      <div className="w-full rounded-2xl overflow-hidden border border-amber-100"
-           style={{ background: "linear-gradient(180deg, #fef3c7 0%, #fed7aa 40%, #fef9ee 100%)" }}>
-        <div className="px-5 pt-5 pb-0 flex flex-col items-center">
-          {/* Sun */}
+      <div className="w-full rounded-2xl overflow-hidden border border-green-900/10">
+        <div
+          className="px-5 pt-5 pb-0 flex flex-col items-center"
+          style={{ background: "linear-gradient(180deg, hsl(155 30% 14%) 0%, hsl(160 25% 20%) 100%)" }}
+        >
+          {/* Sun fading */}
           <div className="relative mb-3">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-amber-300 to-orange-400 shadow-lg shadow-amber-300/50 flex items-center justify-center">
-              <div className="w-8 h-8 rounded-full bg-amber-200/60" />
+            <div className="w-12 h-12 rounded-full flex items-center justify-center"
+                 style={{ background: "linear-gradient(135deg, hsl(38 72% 62%) 0%, hsl(28 60% 55%) 100%)", boxShadow: "0 0 20px hsl(38 72% 62% / 0.3)" }}>
+              <div className="w-6 h-6 rounded-full bg-amber-200/40" />
             </div>
-            {/* Rays */}
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-              <div key={deg} className="absolute w-0.5 h-3 bg-amber-400 rounded-full"
-                   style={{ top: "50%", left: "50%", transformOrigin: "center bottom",
-                            transform: `rotate(${deg}deg) translateX(-50%) translateY(-30px)` }} />
-            ))}
           </div>
 
-          {/* Label */}
-          <p className="text-amber-700 text-[11px] font-bold uppercase tracking-widest mb-3">Day — energy abundant</p>
+          <p className="text-green-300/50 text-[10px] font-bold uppercase tracking-widest mb-3">Sunset — supply falls</p>
 
-          {/* City skyline */}
+          {/* Skyline */}
           <div className="flex items-end justify-center gap-0.5 w-full">
-            {[32, 54, 40, 72, 48, 64, 36, 56, 44, 68, 38].map((h, i) => (
+            {[28, 48, 36, 68, 44, 56, 32, 52, 40, 60, 34].map((h, i) => (
               <div key={i} className="flex-1 max-w-8 rounded-t overflow-hidden"
-                   style={{ height: h, background: "linear-gradient(180deg, #475569 0%, #1e293b 100%)" }}>
+                   style={{ height: h, background: "linear-gradient(180deg, hsl(160 20% 20%) 0%, hsl(160 25% 14%) 100%)" }}>
                 <div className="grid grid-cols-2 gap-px p-0.5 pt-1">
                   {[0, 1, 2, 3].map((j) => (
-                    <div key={j} className={`rounded-sm h-1 ${(i + j) % 3 !== 0 ? "bg-amber-300/70" : "bg-slate-600"}`} />
+                    <div key={j} className={`rounded-sm h-1 ${(i + j) % 3 !== 0 ? "bg-amber-300/50" : "bg-green-900/40"}`} />
                   ))}
                 </div>
               </div>
             ))}
           </div>
-          <div className="w-full h-3 rounded-b" style={{ background: "#334155" }} />
         </div>
-        <div className="px-5 py-2.5 bg-amber-50/60 text-center">
-          <p className="text-amber-800/60 text-[11px] font-medium">Sunset → energy disappears. Demand doesn't.</p>
+        <div className="px-4 py-2.5 bg-green-950/30 text-center border-t border-green-900/20">
+          <p className="text-green-300/40 text-[11px]">Demand continues. Supply doesn't.</p>
         </div>
       </div>
     );
@@ -53,41 +48,40 @@ export function VisualCard({ type }: VisualCardProps) {
   /* ── Solar panel ── */
   if (type === "solar-panel") {
     return (
-      <div className="w-full rounded-2xl overflow-hidden border border-sky-100"
-           style={{ background: "linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%)" }}>
+      <div className="w-full rounded-2xl overflow-hidden border border-green-200/50"
+           style={{ background: "linear-gradient(180deg, hsl(155 25% 96%) 0%, hsl(155 20% 98%) 100%)" }}>
         <div className="p-5">
-          {/* Panel grid */}
           <div className="flex justify-center mb-4">
-            <div className="grid grid-cols-4 gap-1 p-2 rounded-xl"
-                 style={{ background: "linear-gradient(135deg, #1e3a5f 0%, #0f2d4e 100%)" }}>
+            <div
+              className="grid grid-cols-4 gap-1 p-2 rounded-xl border border-green-900/10"
+              style={{ background: "hsl(160 30% 12%)" }}
+            >
               {Array.from({ length: 12 }).map((_, i) => (
-                <div key={i} className="w-8 h-6 rounded border border-blue-400/20"
-                     style={{ background: "linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%)" }}>
+                <div key={i} className="w-8 h-6 rounded border border-green-700/20"
+                     style={{ background: "linear-gradient(135deg, hsl(155 50% 22%) 0%, hsl(155 45% 18%) 100%)" }}>
                   <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-4 h-3 border border-blue-300/20 rounded-sm" />
+                    <div className="w-4 h-3 border border-green-400/15 rounded-sm" />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Flow arrow */}
+          {/* Flow */}
           <div className="flex items-center gap-2 justify-center">
-            <div className="flex items-center gap-1">
-              <div className="w-2 h-2 rounded-full bg-amber-400 shadow-sm shadow-amber-300" />
-              <div className="w-2 h-2 rounded-full bg-amber-400 shadow-sm shadow-amber-300" />
-              <div className="w-2 h-2 rounded-full bg-amber-400 shadow-sm shadow-amber-300" />
-            </div>
-            <div className="flex-1 h-px bg-amber-400" />
-            <div className="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-full border border-sky-200">
+            {[0,1,2].map(i => (
+              <div key={i} className="w-2 h-2 rounded-full" style={{ background: "hsl(155 38% 50%)" }} />
+            ))}
+            <div className="flex-1 h-px" style={{ background: "hsl(155 38% 60%)" }} />
+            <div className="text-[11px] font-bold bg-green-100 border border-green-200 px-2.5 py-1 rounded-full" style={{ color: "hsl(155 38% 28%)" }}>
               ⚡ Instant
             </div>
-            <div className="flex-1 h-px bg-sky-300" />
-            <div className="w-2 h-2 rounded-full bg-sky-500" />
+            <div className="flex-1 h-px" style={{ background: "hsl(80 20% 74%)" }} />
+            <div className="w-2 h-2 rounded-full bg-muted border border-border" />
           </div>
 
-          <p className="text-center text-sky-700/60 text-[11px] font-medium mt-3 uppercase tracking-wide">
-            Only when the sun allows it
+          <p className="text-center text-muted-foreground text-[11px] font-medium mt-3 uppercase tracking-wide">
+            Only when sunlight allows
           </p>
         </div>
       </div>
@@ -97,23 +91,21 @@ export function VisualCard({ type }: VisualCardProps) {
   /* ── Gap chart ── */
   if (type === "gap-chart") {
     const supply = [2, 8, 28, 60, 90, 95, 88, 70, 42, 14, 2, 0];
-    const demand = 55; // constant line %
+    const demand = 55;
 
     return (
-      <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-white">
+      <div className="w-full rounded-2xl overflow-hidden border border-border bg-card">
         <div className="p-4">
-          {/* Chart area */}
           <div className="relative" style={{ height: 100 }}>
-            {/* Grid lines */}
             {[0, 25, 50, 75, 100].map((v) => (
-              <div key={v} className="absolute left-0 right-0 border-t border-slate-100"
-                   style={{ bottom: `${v}%` }} />
+              <div key={v} className="absolute left-0 right-0 border-t border-slate-100" style={{ bottom: `${v}%` }} />
             ))}
 
             {/* Demand line */}
             <div className="absolute left-0 right-0 flex items-center" style={{ bottom: `${demand}%` }}>
-              <div className="flex-1 border-t-2 border-dashed border-indigo-400" />
-              <div className="ml-1 text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded whitespace-nowrap">
+              <div className="flex-1 border-t border-dashed" style={{ borderColor: "hsl(160 20% 50%)" }} />
+              <div className="ml-1 text-[10px] font-bold rounded px-1.5 py-0.5 whitespace-nowrap"
+                   style={{ color: "hsl(155 38% 30%)", background: "hsl(155 30% 95%)" }}>
                 demand
               </div>
             </div>
@@ -121,24 +113,25 @@ export function VisualCard({ type }: VisualCardProps) {
             {/* Supply bars */}
             <div className="absolute inset-0 flex items-end gap-px">
               {supply.map((v, i) => (
-                <div key={i} className="flex-1 rounded-t-sm relative overflow-hidden"
-                     style={{ height: `${v}%`, background: "linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%)" }}>
-                  {/* Gap highlight when supply < demand */}
-                  {v < demand && v > 0 && (
-                    <div className="absolute bottom-0 left-0 right-0 bg-red-400/15"
-                         style={{ height: `${demand - v}px` }} />
-                  )}
-                </div>
+                <div key={i} className="flex-1 rounded-t-sm"
+                     style={{ height: `${v}%`, background: `linear-gradient(180deg, hsl(150 38% 48%) 0%, hsl(155 38% 34%) 100%)` }} />
               ))}
             </div>
 
-            {/* Red gap overlay from index 8 onward */}
-            <div className="absolute bottom-0 right-0 bg-red-400/10 border-t-2 border-red-400/40 rounded"
-                 style={{ width: "33%", height: `${demand}%` }} />
+            {/* Gap zone */}
+            <div
+              className="absolute bottom-0 right-0 border-t border-dashed"
+              style={{
+                width: "33%",
+                height: `${demand}%`,
+                background: "rgba(200,50,50,0.06)",
+                borderColor: "rgba(200,50,50,0.3)",
+              }}
+            />
           </div>
 
           {/* X axis */}
-          <div className="flex justify-between text-[10px] text-slate-400 mt-1 px-0.5">
+          <div className="flex justify-between text-[10px] text-muted-foreground mt-1 px-0.5">
             {["6am", "9am", "12pm", "3pm", "6pm", "9pm", "12am"].map((t) => (
               <span key={t}>{t}</span>
             ))}
@@ -147,16 +140,16 @@ export function VisualCard({ type }: VisualCardProps) {
           {/* Legend */}
           <div className="flex items-center gap-5 mt-3 justify-center">
             <div className="flex items-center gap-1.5">
-              <div className="w-3 h-3 rounded-sm bg-amber-400" />
-              <span className="text-[11px] text-slate-600 font-medium">Solar supply</span>
+              <div className="w-3 h-3 rounded-sm" style={{ background: "hsl(155 38% 44%)" }} />
+              <span className="text-[11px] text-muted-foreground font-medium">Solar</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <div className="w-5 border-t-2 border-dashed border-indigo-400" />
-              <span className="text-[11px] text-slate-600 font-medium">Demand</span>
+              <div className="w-5 border-t border-dashed" style={{ borderColor: "hsl(160 20% 50%)" }} />
+              <span className="text-[11px] text-muted-foreground font-medium">Demand</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <div className="w-3 h-3 rounded-sm bg-red-300/60 border border-red-300" />
-              <span className="text-[11px] text-red-600 font-medium">Gap</span>
+              <div className="w-3 h-3 rounded-sm" style={{ background: "rgba(200,80,80,0.15)", border: "1px solid rgba(200,80,80,0.3)" }} />
+              <span className="text-[11px] font-medium" style={{ color: "hsl(4 58% 46%)" }}>Gap</span>
             </div>
           </div>
         </div>
@@ -164,7 +157,6 @@ export function VisualCard({ type }: VisualCardProps) {
     );
   }
 
-  /* Default fallback */
   return (
     <div className="w-full rounded-2xl bg-muted/50 border border-border p-8 flex items-center justify-center">
       <span className="text-4xl opacity-20">⚡</span>

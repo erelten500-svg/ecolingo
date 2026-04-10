@@ -56,73 +56,73 @@
 }
 
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
-  --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --button-outline: rgba(0,0,0, .08);
+  --badge-outline: rgba(0,0,0, .04);
+  --opaque-button-border-intensity: -6;
+  --elevate-1: rgba(0,0,0, .02);
+  --elevate-2: rgba(0,0,0, .05);
 
-  /* Warm neutral — parchment/ivory base */
-  --background: 36 20% 96%;
-  --foreground: 228 35% 10%;
-  --border: 36 15% 86%;
-  --input: 36 15% 86%;
-  --ring: 248 72% 58%;
+  /* Warm ivory — breathing room for thinking */
+  --background: 44 18% 96%;
+  --foreground: 160 20% 10%;
+  --border: 80 10% 86%;
+  --input: 80 10% 86%;
+  --ring: 155 38% 28%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 228 35% 10%;
-  --card-border: 36 15% 90%;
+  --card: 44 20% 99%;
+  --card-foreground: 160 20% 10%;
+  --card-border: 80 10% 90%;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 228 35% 10%;
-  --popover-border: 36 15% 90%;
+  --popover: 44 20% 99%;
+  --popover-foreground: 160 20% 10%;
+  --popover-border: 80 10% 90%;
 
-  /* Indigo-violet — the learning color */
-  --primary: 248 72% 56%;
+  /* Forest green — calm, intelligent, earthy */
+  --primary: 155 38% 28%;
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 36 20% 92%;
-  --secondary-foreground: 228 30% 20%;
+  --secondary: 90 12% 92%;
+  --secondary-foreground: 160 20% 18%;
 
-  --muted: 36 15% 93%;
-  --muted-foreground: 228 12% 52%;
+  --muted: 90 8% 93%;
+  --muted-foreground: 160 8% 52%;
 
-  /* Teal accent for success/unlock states */
-  --accent: 172 68% 38%;
+  /* Eucalyptus / sage accent */
+  --accent: 150 28% 46%;
   --accent-foreground: 0 0% 100%;
 
-  --destructive: 4 72% 52%;
+  --destructive: 4 58% 48%;
   --destructive-foreground: 0 0% 100%;
 
-  --sidebar: 228 30% 12%;
-  --sidebar-foreground: 228 10% 90%;
-  --sidebar-border: 228 20% 18%;
-  --sidebar-primary: 248 72% 56%;
+  --sidebar: 160 20% 10%;
+  --sidebar-foreground: 80 10% 88%;
+  --sidebar-border: 160 15% 16%;
+  --sidebar-primary: 155 38% 38%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 228 25% 20%;
-  --sidebar-accent-foreground: 228 10% 90%;
-  --sidebar-ring: 248 72% 58%;
+  --sidebar-accent: 160 20% 16%;
+  --sidebar-accent-foreground: 80 10% 88%;
+  --sidebar-ring: 155 38% 38%;
 
-  --chart-1: 248 72% 56%;
-  --chart-2: 172 68% 38%;
-  --chart-3: 38 90% 54%;
-  --chart-4: 340 68% 52%;
-  --chart-5: 198 78% 48%;
+  --chart-1: 155 38% 28%;
+  --chart-2: 150 28% 46%;
+  --chart-3: 80 35% 42%;
+  --chart-4: 30 45% 50%;
+  --chart-5: 198 50% 40%;
 
   --app-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --app-font-serif: 'Lora', 'Georgia', serif;
   --app-font-mono: 'Menlo', monospace;
   --radius: 0.875rem;
 
-  /* Rich, directional shadows */
-  --shadow-2xs: 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-xs: 0 2px 4px rgba(0,0,0,0.06);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow: 0 4px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
-  --shadow-md: 0 6px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
-  --shadow-lg: 0 12px 28px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.06);
-  --shadow-xl: 0 20px 48px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.08);
-  --shadow-2xl: 0 32px 72px rgba(0,0,0,0.16);
+  /* Softer, more natural shadows */
+  --shadow-2xs: 0 1px 2px rgba(20,40,20,0.04);
+  --shadow-xs:  0 2px 4px rgba(20,40,20,0.05);
+  --shadow-sm:  0 1px 3px rgba(20,40,20,0.05), 0 1px 2px rgba(20,40,20,0.04);
+  --shadow:     0 4px 8px rgba(20,40,20,0.06), 0 1px 3px rgba(20,40,20,0.04);
+  --shadow-md:  0 6px 16px rgba(20,40,20,0.07), 0 2px 6px rgba(20,40,20,0.04);
+  --shadow-lg:  0 12px 28px rgba(20,40,20,0.09), 0 4px 10px rgba(20,40,20,0.05);
+  --shadow-xl:  0 20px 48px rgba(20,40,20,0.10), 0 8px 20px rgba(20,40,20,0.06);
+  --shadow-2xl: 0 32px 72px rgba(20,40,20,0.13);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -165,24 +165,24 @@
 
 /* ─── Animations ──────────────────────────── */
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeSlideRight {
-  from { opacity: 0; transform: translateX(28px); }
+  from { opacity: 0; transform: translateX(24px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes fadeSlideLeft {
-  from { opacity: 0; transform: translateX(-28px); }
+  from { opacity: 0; transform: translateX(-24px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.92); }
+  from { opacity: 0; transform: scale(0.95); }
   to   { opacity: 1; transform: scale(1); }
 }
 @keyframes popIn {
-  0%   { opacity: 0; transform: scale(0.7); }
-  70%  { transform: scale(1.08); }
+  0%   { opacity: 0; transform: scale(0.72); }
+  70%  { transform: scale(1.06); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes shimmer {
@@ -190,33 +190,33 @@
   100% { background-position: 200% center; }
 }
 @keyframes pulse-ring {
-  0%   { transform: scale(1); opacity: 0.6; }
+  0%   { transform: scale(1); opacity: 0.5; }
   100% { transform: scale(1.5); opacity: 0; }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-6px); }
+  50%       { transform: translateY(-5px); }
 }
 @keyframes countUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.anim-fade-up   { animation: fadeSlideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
-.anim-slide-r   { animation: fadeSlideRight 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
-.anim-slide-l   { animation: fadeSlideLeft 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.anim-fade-up   { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 0.68, 0, 1.2) both; }
+.anim-slide-r   { animation: fadeSlideRight 0.36s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.anim-slide-l   { animation: fadeSlideLeft 0.36s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
 .anim-scale-up  { animation: scaleUp 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
-.anim-pop       { animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.anim-float     { animation: float 3s ease-in-out infinite; }
+.anim-pop       { animation: popIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-float     { animation: float 3.5s ease-in-out infinite; }
 .anim-count     { animation: countUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
 
 /* Stagger delays */
-.delay-100 { animation-delay: 0.10s; }
-.delay-200 { animation-delay: 0.20s; }
-.delay-300 { animation-delay: 0.30s; }
-.delay-400 { animation-delay: 0.40s; }
-.delay-500 { animation-delay: 0.50s; }
-.delay-600 { animation-delay: 0.60s; }
+.delay-100 { animation-delay: 0.08s; }
+.delay-200 { animation-delay: 0.16s; }
+.delay-300 { animation-delay: 0.24s; }
+.delay-400 { animation-delay: 0.32s; }
+.delay-500 { animation-delay: 0.40s; }
+.delay-600 { animation-delay: 0.48s; }
 
 /* ─── Utilities ───────────────────────────── */
 .tap-highlight { -webkit-tap-highlight-color: transparent; }
@@ -236,7 +236,7 @@
   inset: -4px;
   border-radius: 50%;
   border: 2px solid currentColor;
-  animation: pulse-ring 1.2s ease-out infinite;
+  animation: pulse-ring 1.4s ease-out infinite;
   opacity: 0;
   pointer-events: none;
 }
@@ -246,5 +246,5 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .card-press:active {
-  transform: scale(0.975);
+  transform: scale(0.977);
 }
