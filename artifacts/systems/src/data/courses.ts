@@ -8,7 +8,7 @@ export interface LessonCard {
   type: "text" | "interaction" | "response" | "completion" | "visual";
   text: string;
   subtext?: string;
-  visualType?: "sun-city" | "grid" | "solar-panel" | "time-curve" | "gap-chart";
+  visualType?: "sun-city" | "solar-panel" | "gap-chart" | "flow-diagram" | "day-night" | "storage-system" | "duck-curve" | "cost-curve" | "grid-balancing";
   interaction?: {
     question: string;
     options: string[];
@@ -54,41 +54,55 @@ const lesson1Cards: LessonCard[] = [
   },
   {
     id: "l1-c3",
+    type: "visual",
+    visualType: "flow-diagram",
+    text: "The simplest version of an energy system.",
+    subtext: "Sun flows to panel, panel flows to power. Clean. Direct. Obvious.",
+  },
+  {
+    id: "l1-c4",
     type: "text",
     text: "But energy systems were never just about production.",
     subtext: "They were about something harder.",
   },
   {
-    id: "l1-c4",
+    id: "l1-c5",
     type: "visual",
     visualType: "sun-city",
-    text: "Imagine a city that runs entirely on solar power.",
+    text: "Imagine a city that runs entirely on solar.",
   },
   {
-    id: "l1-c5",
+    id: "l1-c6",
     type: "text",
     text: "During the day, energy is abundant.",
     subtext: "At sunset, it disappears.",
   },
   {
-    id: "l1-c6",
+    id: "l1-c7",
+    type: "visual",
+    visualType: "day-night",
+    text: "Solar follows the sun's schedule — not yours.",
+    subtext: "Production peaks at noon and falls to zero overnight.",
+  },
+  {
+    id: "l1-c8",
     type: "text",
     text: "But demand doesn't disappear with the sun.",
     subtext: "Lights, appliances, hospitals — they keep running.",
   },
   {
-    id: "l1-c7",
+    id: "l1-c9",
     type: "text",
     text: "For the first time, a deeper question appears.",
   },
   {
-    id: "l1-c8",
+    id: "l1-c10",
     type: "text",
     text: "Not how much energy we produce.",
     subtext: "But when it's available.",
   },
   {
-    id: "l1-c9",
+    id: "l1-c11",
     type: "interaction",
     text: "What would you add to the system?",
     interaction: {
@@ -97,42 +111,37 @@ const lesson1Cards: LessonCard[] = [
     },
   },
   {
-    id: "l1-c10",
+    id: "l1-c12",
     type: "response",
     text: "Each choice changes the system.",
     subtext: "None of them fully solves it.",
   },
   {
-    id: "l1-c11",
+    id: "l1-c13",
     type: "text",
     text: "More solar increases supply.",
     subtext: "But not at the right time.",
   },
   {
-    id: "l1-c12",
-    type: "text",
-    text: "Storage shifts energy across time.",
-    subtext: "But it adds enormous cost.",
-  },
-  {
-    id: "l1-c13",
-    type: "text",
-    text: "Lower demand helps.",
-    subtext: "But demand is hard to control.",
-  },
-  {
     id: "l1-c14",
+    type: "visual",
+    visualType: "storage-system",
+    text: "Storage is a bridge across time.",
+    subtext: "But it adds enormous cost — and its own constraints.",
+  },
+  {
+    id: "l1-c15",
     type: "text",
     text: "Energy systems are not about production.",
   },
   {
-    id: "l1-c15",
+    id: "l1-c16",
     type: "text",
     text: "They are about synchronizing supply and demand.",
     subtext: "Across every moment of every day.",
   },
   {
-    id: "l1-c16",
+    id: "l1-c17",
     type: "completion",
     text: "You now understand that clean energy does not automatically create a stable system.",
   },
@@ -152,8 +161,10 @@ const lesson2Cards: LessonCard[] = [
   },
   {
     id: "l2-c3",
-    type: "text",
-    text: "Simple.",
+    type: "visual",
+    visualType: "cost-curve",
+    text: "And it is getting radically cheaper every year.",
+    subtext: "Solar is now the cheapest electricity source ever recorded.",
   },
   {
     id: "l2-c4",
@@ -165,7 +176,7 @@ const lesson2Cards: LessonCard[] = [
     id: "l2-c5",
     type: "visual",
     visualType: "solar-panel",
-    text: "Solar panels produce electricity instantly, only when sunlight exists.",
+    text: "Solar panels produce electricity instantly — only when sunlight exists.",
   },
   {
     id: "l2-c6",
@@ -181,6 +192,13 @@ const lesson2Cards: LessonCard[] = [
   },
   {
     id: "l2-c8",
+    type: "visual",
+    visualType: "duck-curve",
+    text: "This is the duck curve.",
+    subtext: "Solar floods the grid midday. Then demand spikes at sunset — when solar is gone.",
+  },
+  {
+    id: "l2-c9",
     type: "interaction",
     text: "When does solar energy stop?",
     interaction: {
@@ -190,39 +208,136 @@ const lesson2Cards: LessonCard[] = [
     },
   },
   {
-    id: "l2-c9",
+    id: "l2-c10",
     type: "response",
     text: "At sunset, production drops to zero. But demand doesn't.",
     subtext: "This is not a design flaw. It is the nature of solar.",
   },
   {
-    id: "l2-c10",
+    id: "l2-c11",
     type: "visual",
     visualType: "gap-chart",
-    text: "This creates a gap.",
+    text: "This is the gap.",
     subtext: "Between when energy is available and when it's needed.",
   },
   {
-    id: "l2-c11",
+    id: "l2-c12",
     type: "text",
     text: "Solar doesn't just produce energy.",
     subtext: "It reshapes when energy exists.",
   },
   {
-    id: "l2-c12",
+    id: "l2-c13",
     type: "text",
     text: "You're no longer thinking about electricity.",
   },
   {
-    id: "l2-c13",
+    id: "l2-c14",
     type: "text",
     text: "You're thinking about time.",
     subtext: "And that is a fundamentally different problem.",
   },
   {
-    id: "l2-c14",
+    id: "l2-c15",
     type: "completion",
     text: "You now understand how solar changes time in the system.",
+  },
+];
+
+const lesson3Cards: LessonCard[] = [
+  {
+    id: "l3-c1",
+    type: "text",
+    text: "Storage sounds like the solution.",
+  },
+  {
+    id: "l3-c2",
+    type: "text",
+    text: "If solar only works during the day, just store the energy.",
+    subtext: "Use it when you need it.",
+  },
+  {
+    id: "l3-c3",
+    type: "visual",
+    visualType: "storage-system",
+    text: "Solar → Battery → City. Elegant in theory.",
+  },
+  {
+    id: "l3-c4",
+    type: "text",
+    text: "But the moment you try to build it, the problems begin.",
+    subtext: "Starting with the numbers.",
+  },
+  {
+    id: "l3-c5",
+    type: "text",
+    text: "Batteries are expensive.",
+    subtext: "Storing one hour of US electricity demand costs roughly $400 billion in lithium batteries.",
+  },
+  {
+    id: "l3-c6",
+    type: "text",
+    text: "And batteries don't just sit there.",
+    subtext: "They degrade. They have fire risk. They have geographic limits.",
+  },
+  {
+    id: "l3-c7",
+    type: "visual",
+    visualType: "gap-chart",
+    text: "Storage reshapes the gap — but doesn't close it.",
+    subtext: "It shifts energy in time. The mismatch gets smaller. But it remains.",
+  },
+  {
+    id: "l3-c8",
+    type: "text",
+    text: "Storage doesn't eliminate the problem.",
+    subtext: "It transforms it.",
+  },
+  {
+    id: "l3-c9",
+    type: "interaction",
+    text: "What does storage actually solve?",
+    interaction: {
+      question: "What does storage actually solve?",
+      options: ["The production problem", "The timing problem", "The cost problem"],
+      correctIndex: 1,
+    },
+  },
+  {
+    id: "l3-c10",
+    type: "response",
+    text: "Storage solves the timing problem — at a price.",
+    subtext: "You trade an energy problem for an economics problem.",
+  },
+  {
+    id: "l3-c11",
+    type: "text",
+    text: "And economics is where most energy transitions get stuck.",
+    subtext: "Not physics. Not technology. Money.",
+  },
+  {
+    id: "l3-c12",
+    type: "visual",
+    visualType: "cost-curve",
+    text: "But here is the critical trend.",
+    subtext: "Battery costs are falling as fast as solar costs once did.",
+  },
+  {
+    id: "l3-c13",
+    type: "text",
+    text: "Storage is not a solution.",
+    subtext: "It is a shift in what the problem is.",
+  },
+  {
+    id: "l3-c14",
+    type: "text",
+    text: "From an energy problem.",
+    subtext: "To a time-and-cost problem.",
+  },
+  {
+    id: "l3-c15",
+    type: "completion",
+    text: "You now understand why storage shifts the problem rather than solving it.",
   },
 ];
 
@@ -266,7 +381,7 @@ export const ENERGY_SYSTEMS_COURSE: Course = {
       type: "core",
       unlockAfter: "lesson-2",
       xpReward: 60,
-      cards: [],
+      cards: lesson3Cards,
     },
     {
       id: "lesson-4",
