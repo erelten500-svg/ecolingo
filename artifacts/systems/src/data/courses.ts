@@ -3,12 +3,53 @@
 export type LessonStatus = "locked" | "unlocked" | "in-progress" | "completed";
 export type UnderstandingLevel = "Beginner" | "Understanding" | "System Thinker" | "Advanced";
 
+/**
+ * A single card inside a lesson.
+ *
+ * Supported card types:
+ *   - "text"       → A reading card. Uses `text` (and optional `subtext`).
+ *   - "visual"     → A diagram. Uses `visualType` to pick a built-in component.
+ *                    Optional `text` / `subtext` render as caption beneath.
+ *   - "question"   → An interaction. Uses `interaction.question` and `options`.
+ *   - "insight"    → A reflective response card after a question.
+ *   - "completion" → The final card of a lesson.
+ *
+ * To add a new visual:
+ *   1. Add the key to `VisualKey` below.
+ *   2. Register a component for it in `src/components/VisualCard.tsx`.
+ *   Unknown keys automatically render a clean placeholder.
+ */
+export type CardType =
+  | "text"
+  | "visual"
+  | "question"
+  | "insight"
+  | "completion";
+
+export type VisualKey =
+  // Energy systems visuals
+  | "sun-city"
+  | "solar-panel"
+  | "gap-chart"
+  | "flow-diagram"
+  | "day-night"
+  | "storage-system"
+  | "duck-curve"
+  | "cost-curve"
+  | "grid-balancing"
+  | "solar-flow"
+  | "demand-supply-gap"
+  // Climate systems visuals
+  | "sun-earth-heat-flow"
+  | "atmosphere-trapping-heat"
+  | "before-after-heat-trap";
+
 export interface LessonCard {
   id: string;
-  type: "text" | "interaction" | "response" | "completion" | "visual";
+  type: CardType;
   text: string;
   subtext?: string;
-  visualType?: "sun-city" | "solar-panel" | "gap-chart" | "flow-diagram" | "day-night" | "storage-system" | "duck-curve" | "cost-curve" | "grid-balancing";
+  visualType?: VisualKey;
   interaction?: {
     question: string;
     options: string[];
@@ -103,7 +144,7 @@ const lesson1Cards: LessonCard[] = [
   },
   {
     id: "l1-c11",
-    type: "interaction",
+    type: "question",
     text: "What would you add to the system?",
     interaction: {
       question: "What would you add to the system?",
@@ -112,7 +153,7 @@ const lesson1Cards: LessonCard[] = [
   },
   {
     id: "l1-c12",
-    type: "response",
+    type: "insight",
     text: "Each choice changes the system.",
     subtext: "None of them fully solves it.",
   },
@@ -199,7 +240,7 @@ const lesson2Cards: LessonCard[] = [
   },
   {
     id: "l2-c9",
-    type: "interaction",
+    type: "question",
     text: "When does solar energy stop?",
     interaction: {
       question: "When does solar energy stop?",
@@ -209,7 +250,7 @@ const lesson2Cards: LessonCard[] = [
   },
   {
     id: "l2-c10",
-    type: "response",
+    type: "insight",
     text: "At sunset, production drops to zero. But demand doesn't.",
     subtext: "This is not a design flaw. It is the nature of solar.",
   },
@@ -295,7 +336,7 @@ const lesson3Cards: LessonCard[] = [
   },
   {
     id: "l3-c9",
-    type: "interaction",
+    type: "question",
     text: "What does storage actually solve?",
     interaction: {
       question: "What does storage actually solve?",
@@ -305,7 +346,7 @@ const lesson3Cards: LessonCard[] = [
   },
   {
     id: "l3-c10",
-    type: "response",
+    type: "insight",
     text: "Storage solves the timing problem — at a price.",
     subtext: "You trade an energy problem for an economics problem.",
   },

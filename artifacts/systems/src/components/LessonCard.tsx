@@ -52,7 +52,7 @@ export function LessonCardView({
   }
 
   /* ── INTERACTION ── */
-  if (card.type === "interaction") {
+  if (card.type === "question") {
     return (
       <div className={`flex flex-col justify-center ${anim}`}>
         <div className="mb-7">
@@ -104,7 +104,7 @@ export function LessonCardView({
   }
 
   /* ── RESPONSE ── */
-  if (card.type === "response") {
+  if (card.type === "insight") {
     return (
       <div className={`flex flex-col justify-center ${anim}`}>
         <div

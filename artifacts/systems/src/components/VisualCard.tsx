@@ -1,16 +1,15 @@
-/* Visual diagrams — animated, explanatory, green palette */
-import { useEffect, useState } from "react";
+/* Visual diagrams — animated, explanatory, green palette
+ *
+ * To add a new visual:
+ *   1. Add a key to `VisualKey` in src/data/courses.ts.
+ *   2. Build a small component below.
+ *   3. Register it in the `VISUAL_REGISTRY` map at the bottom.
+ *   Unknown keys automatically render the clean placeholder.
+ */
+import React, { useEffect, useState } from "react";
+import type { VisualKey } from "../data/courses";
 
-export type VisualType =
-  | "sun-city"
-  | "solar-panel"
-  | "gap-chart"
-  | "flow-diagram"
-  | "day-night"
-  | "storage-system"
-  | "duck-curve"
-  | "cost-curve"
-  | "grid-balancing";
+export type VisualType = VisualKey;
 
 interface VisualCardProps {
   type: VisualType;
@@ -679,21 +678,286 @@ function GapChart() {
   );
 }
 
-/* ─── MAIN EXPORT ─── */
-export function VisualCard({ type }: VisualCardProps) {
-  if (type === "flow-diagram")   return <FlowDiagram />;
-  if (type === "day-night")      return <DayNightCurve />;
-  if (type === "storage-system") return <StorageSystem />;
-  if (type === "duck-curve")     return <DuckCurve />;
-  if (type === "cost-curve")     return <CostCurve />;
-  if (type === "grid-balancing") return <GridBalancing />;
-  if (type === "sun-city")       return <SunCity />;
-  if (type === "solar-panel")    return <SolarPanel />;
-  if (type === "gap-chart")      return <GapChart />;
-
+/* ─── SUN → EARTH HEAT FLOW (climate) ─── */
+function SunEarthHeatFlow() {
+  const m = useMounted(80);
   return (
-    <div className="w-full rounded-2xl bg-muted/50 border border-border p-8 flex items-center justify-center">
-      <span className="text-4xl opacity-20">⚡</span>
+    <div className="w-full rounded-2xl overflow-hidden border border-green-900/10"
+         style={{ background: "linear-gradient(180deg, hsl(220 35% 10%) 0%, hsl(220 30% 16%) 100%)" }}>
+      <div className="relative px-5 pt-5 pb-4" style={{ minHeight: 180 }}>
+        {/* Sun */}
+        <div
+          className="absolute top-5 left-5 transition-all duration-700"
+          style={{ opacity: m ? 1 : 0, transform: m ? "scale(1)" : "scale(0.7)" }}
+        >
+          <div className="w-12 h-12 rounded-full flex items-center justify-center"
+               style={{ background: "linear-gradient(135deg, hsl(40 88% 64%) 0%, hsl(28 70% 52%) 100%)",
+                        boxShadow: "0 0 24px hsl(40 88% 64% / 0.4)" }}>
+            <div className="w-6 h-6 rounded-full bg-amber-100/40" />
+          </div>
+          <p className="text-amber-200/60 text-[9px] font-bold uppercase tracking-widest mt-1.5 text-center">Sun</p>
+        </div>
+
+        {/* Earth */}
+        <div
+          className="absolute bottom-6 right-5 transition-all duration-700"
+          style={{ opacity: m ? 1 : 0, transform: m ? "scale(1)" : "scale(0.7)", transitionDelay: "150ms" }}
+        >
+          <div className="w-14 h-14 rounded-full"
+               style={{ background: "radial-gradient(circle at 35% 30%, hsl(155 50% 52%) 0%, hsl(200 60% 38%) 60%, hsl(220 50% 22%) 100%)",
+                        boxShadow: "0 0 16px hsl(155 50% 30% / 0.4), inset -4px -3px 12px rgba(0,0,0,0.4)" }} />
+          <p className="text-green-200/60 text-[9px] font-bold uppercase tracking-widest mt-1.5 text-center">Earth</p>
+        </div>
+
+        {/* Animated rays from sun → earth */}
+        <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="rayGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="hsl(40,88%,68%)" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="hsl(40,80%,58%)" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          {[0, 1, 2, 3].map((i) => (
+            <line key={i}
+              x1="14" y1="14"
+              x2={m ? "82" : "14"} y2={m ? "76" : "14"}
+              stroke="url(#rayGrad)"
+              strokeWidth="0.5"
+              strokeLinecap="round"
+              style={{
+                transition: `all 1.0s cubic-bezier(0.4,0,0.2,1) ${300 + i * 180}ms`,
+                opacity: m ? 0.7 - i * 0.1 : 0,
+                transform: `translate(${(i - 1.5) * 1.5}px, ${(i - 1.5) * 1.2}px)`,
+              }}
+            />
+          ))}
+        </svg>
+
+        {/* Caption inside dark frame */}
+        <div className="absolute bottom-2 left-0 right-0 text-center">
+          <p className="text-amber-100/40 text-[10px] font-medium uppercase tracking-widest">
+            Energy travels 93 million miles
+          </p>
+        </div>
+      </div>
     </div>
   );
+}
+
+/* ─── ATMOSPHERE TRAPPING HEAT (climate / greenhouse effect) ─── */
+function AtmosphereTrappingHeat() {
+  const m = useMounted(80);
+  return (
+    <div className="w-full rounded-2xl overflow-hidden border border-green-900/10"
+         style={{ background: "linear-gradient(180deg, hsl(220 38% 10%) 0%, hsl(200 30% 22%) 100%)" }}>
+      <div className="relative px-5 pt-5 pb-4" style={{ minHeight: 200 }}>
+        {/* Atmosphere arc (the "blanket") */}
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="atmoGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="hsl(200,40%,40%)" stopOpacity="0" />
+              <stop offset="60%" stopColor="hsl(155,30%,46%)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="hsl(155,30%,46%)" stopOpacity="0.32" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="240" rx="120" ry="80" fill="url(#atmoGrad)"
+                   style={{ opacity: m ? 1 : 0, transition: "opacity 0.8s 200ms" }} />
+          <ellipse cx="100" cy="240" rx="120" ry="80" fill="none"
+                   stroke="hsl(155,40%,58%)" strokeOpacity="0.3" strokeWidth="0.5"
+                   style={{ opacity: m ? 1 : 0, transition: "opacity 0.8s 400ms" }} />
+        </svg>
+
+        {/* Earth surface (bottom curve) */}
+        <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-72 h-32 rounded-full"
+             style={{ background: "linear-gradient(180deg, hsl(155 40% 30%) 0%, hsl(155 50% 18%) 100%)",
+                      boxShadow: "0 -2px 12px hsl(155 50% 20% / 0.4)" }} />
+
+        {/* Incoming sun rays (down) */}
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 200 200" preserveAspectRatio="none">
+          {[20, 50, 80].map((x, i) => (
+            <line key={`in-${i}`}
+              x1={x} y1="0"
+              x2={x + 4} y2={m ? 110 : 0}
+              stroke="hsl(40,80%,62%)"
+              strokeOpacity="0.55"
+              strokeWidth="0.6"
+              strokeLinecap="round"
+              style={{ transition: `all 0.9s cubic-bezier(0.4,0,0.2,1) ${300 + i * 120}ms` }}
+            />
+          ))}
+
+          {/* Outgoing heat rays (up — bouncing back from atmosphere) */}
+          {[110, 140, 170].map((x, i) => (
+            <g key={`out-${i}`}>
+              <line
+                x1={x} y1="120"
+                x2={x - 2} y2={m ? 60 : 120}
+                stroke="hsl(8,75%,58%)"
+                strokeOpacity="0.6"
+                strokeWidth="0.6"
+                strokeLinecap="round"
+                style={{ transition: `all 0.9s cubic-bezier(0.4,0,0.2,1) ${600 + i * 120}ms` }}
+              />
+              {/* Bounce mark — heat reflected back down */}
+              <circle cx={x - 2} cy={m ? 62 : 120} r="1.4"
+                      fill="hsl(8,75%,58%)" fillOpacity="0.7"
+                      style={{ opacity: m ? 1 : 0, transition: `opacity 0.4s ${1100 + i * 120}ms` }} />
+            </g>
+          ))}
+        </svg>
+
+        {/* Labels */}
+        <div className="absolute top-3 left-4 text-amber-200/70 text-[9px] font-bold uppercase tracking-widest">
+          Sunlight in
+        </div>
+        <div className="absolute top-3 right-4 text-red-300/70 text-[9px] font-bold uppercase tracking-widest">
+          Heat trapped
+        </div>
+        <div className="absolute bottom-2 left-0 right-0 text-center">
+          <p className="text-green-200/55 text-[10px] font-medium uppercase tracking-widest">
+            Greenhouse gases hold the heat in
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── BEFORE / AFTER HEAT TRAP (climate comparison) ─── */
+function BeforeAfterHeatTrap() {
+  const m = useMounted(80);
+
+  const Panel = ({
+    label, atmosphereOpacity, escapingRays, trappedRays, glow,
+  }: { label: string; atmosphereOpacity: number; escapingRays: number; trappedRays: number; glow: string }) => (
+    <div className="flex-1 rounded-xl overflow-hidden border border-green-900/15"
+         style={{ background: "linear-gradient(180deg, hsl(220 38% 12%) 0%, hsl(210 30% 20%) 100%)" }}>
+      <div className="relative" style={{ height: 140 }}>
+        {/* Atmosphere band */}
+        <div className="absolute left-0 right-0"
+             style={{
+               top: "30%", height: "20%",
+               background: `linear-gradient(180deg, hsl(155 30% 50% / 0) 0%, hsl(155 30% 50% / ${atmosphereOpacity}) 50%, hsl(155 30% 50% / 0) 100%)`,
+               transition: "opacity 0.8s",
+             }} />
+        {/* Earth surface */}
+        <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-40 h-16 rounded-full"
+             style={{ background: "linear-gradient(180deg, hsl(155 40% 28%) 0%, hsl(155 50% 16%) 100%)",
+                      boxShadow: `0 -2px 14px ${glow}` }} />
+
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {/* Incoming */}
+          {[30, 60].map((x, i) => (
+            <line key={`in-${i}`}
+              x1={x} y1="0"
+              x2={x + 3} y2={m ? 70 : 0}
+              stroke="hsl(40,80%,62%)" strokeOpacity="0.6"
+              strokeWidth="0.7" strokeLinecap="round"
+              style={{ transition: `all 0.8s ${200 + i * 100}ms` }}
+            />
+          ))}
+          {/* Escaping (heat that gets out) */}
+          {Array.from({ length: escapingRays }).map((_, i) => (
+            <line key={`esc-${i}`}
+              x1={45 + i * 8} y1="78"
+              x2={43 + i * 8} y2={m ? 0 : 78}
+              stroke="hsl(8,70%,58%)" strokeOpacity="0.55"
+              strokeWidth="0.7" strokeLinecap="round"
+              style={{ transition: `all 0.9s ${500 + i * 100}ms` }}
+            />
+          ))}
+          {/* Trapped (bounces back down) */}
+          {Array.from({ length: trappedRays }).map((_, i) => (
+            <g key={`tr-${i}`}>
+              <line
+                x1={20 + i * 14} y1="78"
+                x2={18 + i * 14} y2={m ? 42 : 78}
+                stroke="hsl(8,75%,58%)" strokeOpacity="0.65"
+                strokeWidth="0.7" strokeLinecap="round"
+                style={{ transition: `all 0.9s ${500 + i * 100}ms` }}
+              />
+              <circle cx={18 + i * 14} cy={m ? 44 : 78} r="1.3"
+                      fill="hsl(8,75%,58%)" fillOpacity="0.7"
+                      style={{ opacity: m ? 1 : 0, transition: `opacity 0.3s ${1000 + i * 100}ms` }} />
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div className="px-3 py-2 border-t border-green-900/20 text-center">
+        <p className="text-green-200/60 text-[10px] font-bold uppercase tracking-widest">{label}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="w-full">
+      <div className="flex gap-2.5">
+        <Panel label="Before" atmosphereOpacity={0.18} escapingRays={3} trappedRays={1} glow="hsl(155 50% 22% / 0.3)" />
+        <Panel label="After" atmosphereOpacity={0.5} escapingRays={1} trappedRays={3} glow="hsl(8 60% 30% / 0.45)" />
+      </div>
+      <p className="text-center text-muted-foreground text-[11px] font-medium mt-3">
+        More greenhouse gas — more heat held back
+      </p>
+    </div>
+  );
+}
+
+/* ─── PLACEHOLDER (clean, editorial — for unknown visual keys) ─── */
+function VisualPlaceholder({ visualKey }: { visualKey?: string }) {
+  const m = useMounted(80);
+  return (
+    <div className="w-full rounded-2xl border border-border overflow-hidden"
+         style={{ background: "linear-gradient(160deg, hsl(155 18% 97%) 0%, hsl(90 12% 96%) 100%)" }}>
+      <div className="px-5 py-7 flex flex-col items-center gap-3">
+        {/* Three minimal lines suggesting a diagram in progress */}
+        <div className="flex items-end gap-1.5 h-10">
+          {[0.4, 0.7, 1.0].map((s, i) => (
+            <div key={i}
+              className="w-1.5 rounded-full transition-all duration-700"
+              style={{
+                height: m ? `${s * 100}%` : "0%",
+                background: "hsl(155 25% 60% / 0.45)",
+                transitionDelay: `${i * 100}ms`,
+              }}
+            />
+          ))}
+        </div>
+        <p className="text-[10px] font-bold text-muted-foreground/70 uppercase tracking-widest">
+          Diagram coming soon
+        </p>
+        {visualKey ? (
+          <p className="text-[10px] text-muted-foreground/45 font-mono">
+            {visualKey}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/* ─── REGISTRY (single source of truth — easy to extend) ─── */
+const VISUAL_REGISTRY: Partial<Record<VisualType, React.ComponentType>> = {
+  // Energy
+  "flow-diagram":   FlowDiagram,
+  "solar-flow":     FlowDiagram,        // alias
+  "day-night":      DayNightCurve,
+  "storage-system": StorageSystem,
+  "duck-curve":     DuckCurve,
+  "cost-curve":     CostCurve,
+  "grid-balancing": GridBalancing,
+  "sun-city":       SunCity,
+  "solar-panel":    SolarPanel,
+  "gap-chart":      GapChart,
+  "demand-supply-gap": GapChart,        // alias
+  // Climate
+  "sun-earth-heat-flow":      SunEarthHeatFlow,
+  "atmosphere-trapping-heat": AtmosphereTrappingHeat,
+  "before-after-heat-trap":   BeforeAfterHeatTrap,
+};
+
+/* ─── MAIN EXPORT ─── */
+export function VisualCard({ type }: VisualCardProps) {
+  const Component = VISUAL_REGISTRY[type];
+  if (Component) return <Component />;
+  return <VisualPlaceholder visualKey={type} />;
 }

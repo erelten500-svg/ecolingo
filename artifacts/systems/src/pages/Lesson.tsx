@@ -72,7 +72,7 @@ export function Lesson({ lessonId, progress, onProgress }: LessonProps) {
 
   const currentCard = lesson.cards[currentIndex];
   const isLastCard  = currentIndex === lesson.cards.length - 1;
-  const isInteraction = currentCard?.type === "interaction";
+  const isInteraction = currentCard?.type === "question";
   const needsSelection = isInteraction && selectedOption === null;
   const isCompletionCard = currentCard?.type === "completion";
   const total = lesson.cards.length;
